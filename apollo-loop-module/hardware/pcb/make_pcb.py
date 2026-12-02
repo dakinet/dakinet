@@ -13,7 +13,7 @@ Raspored pinova proveren po datasheet-ovima (vidi ../../README.md):
   TPS560430X3F (SOT-23-6): 1 CB; 2 GND; 3 FB (=VOUT kod fiksne 3,3 V); 4 EN; 5 VIN; 6 SW
   MJD122 (DPAK): 1 B, 2/tab C, 3 E;  MMBT5401 / MMBT3904 / 2N7002 (SOT-23): 1 B/G, 2 E/S, 3 C/D
   OPA197, MCP6002, MCP6561: isti raspored kao u apollo-loop-driver (proveren tamo)
-  AVR64DD28 (SOIC-28): DS40002315A (prelim.), slika 2-1 i tabela 3-1 - proveren 23.11.2026, vidi komentar kod U7
+  AVR64DD28 (SSOP-28, isti pinovi kao SOIC-28): DS40002315A (prelim.), slika 2-1 i tabela 3-1 - proveren 23.11.2026, vidi komentar kod U7
 """
 import os
 import sys

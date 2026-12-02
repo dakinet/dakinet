@@ -6992,7 +6992,7 @@
 		(fill
 			(type none))
 		(uuid "5223aa38-df2d-4710-b3c3-72f030be5f5c"))
-	(text "8  MCU AVR64DD28 (SOIC-28) + kristal 16 MHz   (UART0 ka maticnoj, UPDI/RESET, UART1 dijagnostika)"
+	(text "8  MCU AVR64DD28 (SSOP-28) + kristal 16 MHz   (UART0 ka maticnoj, UPDI/RESET, UART1 dijagnostika)"
 		(exclude_from_sim no)
 		(at 11.43 224.79 0)
 		(effects
@@ -11443,13 +11443,13 @@
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Value" "AVR64DD28-I/SO"
+		(property "Value" "AVR64DD28-I/SS"
 			(at 129.54 289.941 0)
 			(effects
 				(font
 					(size 1.27 1.27))
 				(justify left)))
-		(property "Footprint" "Package_SO:SOIC-28W_7.5x17.9mm_P1.27mm"
+		(property "Footprint" "Package_SO:SSOP-28_5.3x10.2mm_P0.65mm"
 			(at 101.6 330.2 0)
 			(effects
 				(font

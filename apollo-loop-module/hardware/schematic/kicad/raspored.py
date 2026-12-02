@@ -299,7 +299,7 @@ def napravi(P, lid, okreni=frozenset()):
                       'C14 10n: filtar VSET', 1.1)
 
     # ================================================================ 8 MCU AVR64DD28
-    s.okvir(4, 88, 120, 178, '8  MCU AVR64DD28 (SOIC-28) + kristal 16 MHz   (UART0 ka maticnoj, UPDI/RESET, UART1 dijagnostika)')
+    s.okvir(4, 88, 120, 178, '8  MCU AVR64DD28 (SSOP-28) + kristal 16 MHz   (UART0 ka maticnoj, UPDI/RESET, UART1 dijagnostika)')
     u7 = part('U7', 40, 130, fields=(11, -16.5))
     # napajanje: VDD 14, VDD 20, VDDIO2 6 -> +3V3; GND 15, 21
     yb = u7.p('20')[1] - 3
