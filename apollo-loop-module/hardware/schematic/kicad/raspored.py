@@ -336,7 +336,7 @@ def napravi(P, lid, okreni=frozenset()):
         s.lab_pin(u7, pn, ime, stub=2)
     # desna strana: upravljanje petljom i merenje
     for pn, ime in (('24', 'NIVO'), ('25', 'EN_N'), ('28', 'OC_RST'), ('7', 'OCP'),
-                    ('8', 'IAMP'), ('10', 'VLOOP'), ('11', 'VRET')):
+                    ('8', 'IAMP'), ('9', 'LOOP_B_EN'), ('10', 'VLOOP'), ('11', 'VRET')):
         s.lab_pin(u7, pn, ime, stub=2)
     led = u7.p('1')
     r35 = horiz('R35', led[0] + 2, led[1], fields='b')
@@ -345,7 +345,7 @@ def napravi(P, lid, okreni=frozenset()):
     w(r35.p('2'), d5.p('2'))
     s.pwr_pin(d5, '1', 'GND', stub=1)
     loc((r35.p('2')[0] + 1, led[1]), 'LED_A', 'd')
-    for pn in ('16', '17', '4', '5', '9', '12', '13'):
+    for pn in ('16', '17', '4', '5', '12', '13'):
         s.nc(u7, pn)
     s.text((63, 112), 'PA2 NIVO: TCA0 WO2 (impulsi petlje, 62,5 ns korak)\n'
                       'PD2 IAMP: AC0 AINP0, prag = interni DACREF (umesto MCP6561 + PWM)\n'
@@ -431,6 +431,39 @@ def napravi(P, lid, okreni=frozenset()):
     w(i6, (i6[0] - 1, i6[1]), (i6[0] - 1, i6[1] + 2), (o7[0] + 1, i6[1] + 2), (o7[0] + 1, o7[1]), o7)
     s.pwr_pin(u4b, '5', 'GND', stub=1)
     s.text((200, 116), 'U4B se ne koristi:\nsledilac, + na masi', 1.1)
+
+    # ================================================================ 6B NAPAJANJE PETLJE I SA LOOP_IN KRAJA
+    s.okvir(164, 60, 226, 86, '6B  NAPAJANJE PETLJE I SA LOOP_IN KRAJA (prekid petlje)')
+    # Q8: MCU PD3 -> R40 -> gejt; R43 drzi Q8 iskljucen u resetu
+    q8 = part('Q8', 172, 78, fields='r')
+    s.lab_pin(q8, '1', 'LB_G', stub=2, glob=False)
+    s.pwr_pin(q8, '2', 'GND', stub=1)
+    s.lab_pin(q8, '3', 'LB_D', stub=2, glob=False)
+    r40 = horiz('R40', 166, 70, fields='t')
+    s.lab_pin(r40, '1', 'LOOP_B_EN', stub=1)
+    s.lab_pin(r40, '2', 'LB_G', stub=1, glob=False)
+    r43 = vert('R43', 180, 71, dole='GND', fields='r')
+    s.lab_pin(r43, '1', 'LB_G', stub=1, glob=False)
+    # Q9: P-MOSFET izvor na LOOP_OUT, odvod na LOOP_IN; R42 + D7 (12 V) izmedju gejta i izvora, R41 do Q8
+    r41 = horiz('R41', 186, 70, fields='t')
+    s.lab_pin(r41, '1', 'LB_D', stub=1, glob=False)
+    s.lab_pin(r41, '2', 'PG', stub=1, glob=False)
+    r42 = vert('R42', 196, 66, fields='l')
+    s.lab_pin(r42, '1', 'LOOP_OUT', stub=1)
+    s.lab_pin(r42, '2', 'PG', stub=1, glob=False)
+    d7 = part('D7', 201, 70, 90, fields='r')
+    s.lab_pin(d7, '1', 'LOOP_OUT', stub=1)
+    s.lab_pin(d7, '2', 'PG', stub=1, glob=False)
+    q9 = part('Q9', 212, 72, fields='r')
+    s.lab_pin(q9, '1', 'PG', stub=2, glob=False)
+    s.lab_pin(q9, '2', 'LOOP_OUT', stub=1)
+    s.lab_pin(q9, '3', 'LOOP_IN', stub=1)
+    d8 = part('D8', 220, 74, 270, fields='r')
+    s.lab_pin(d8, '1', 'LOOP_IN', stub=1)
+    s.pwr_pin(d8, '2', 'GND', stub=1)
+    s.text((166, 80), 'Normalno: LOOP_B_EN = 0, petlja se napaja samo sa LOOP_OUT, LOOP_IN se samo meri (VRET).\n'
+                      'Prekid petlje (VRET << VLOOP): MCU postavi PD3 = 1 -> Q8 -> Q9 vodi -> i LOOP_IN dobija 24,2/31,2 V.\n'
+                      'D7 12 V ogranicava Vgs(Q9); izvor Q9 je posle F2, pa F2 i limit Q4/R13 stite oba kraja. D8 SMAJ36A TVS.', 1.1)
 
     s.text((5, 181), 'Mreze istog imena (globalne oznake, +3V3, GND) su spojene.  Pinovi IC: vidi make_pcb.py.  '
                      'Netlista ove seme se automatski poredi sa netlistom plocice (apollo_sema.py).', 1.3)

@@ -114,6 +114,18 @@ P = {
     'R17': (R0603, '100k', {'1': 'LOOP_IN', '2': 'VRET'}),
     'R18': (R0603, '10k', {'1': 'VRET', '2': 'GND'}),
     'C18': (C0603, '1n', {'1': 'VRET', '2': 'GND'}),
+    # ---- napajanje petlje i sa kraja LOOP_IN (klasa A): normalno petlja ide LOOP_OUT -> uređaji -> LOOP_IN i napaja
+    #      se samo sa LOOP_OUT; kad MCU vidi prekid (VRET << VLOOP) uključi PD3 = LOOP_B_EN i LOOP_IN dobija isti napon
+    #      kroz P-MOSFET Q9 (izvor na LOOP_OUT, posle PTC F2 – F2 i ograničenje Q4/R13 štite oba kraja zajedno).
+    #      Q8 pomera nivo, D7 drži Vgs(Q9) na -12 V, R42 drži Q9 isključen dok MCU ne krene. D8 = TVS na LOOP_IN.
+    'Q8': (SOT23, '2N7002', {'1': 'LB_G', '2': 'GND', '3': 'LB_D'}),
+    'R40': (R0603, '1k', {'1': 'LOOP_B_EN', '2': 'LB_G'}),
+    'R43': (R0603, '100k', {'1': 'LB_G', '2': 'GND'}),
+    'R41': (R0603, '10k', {'1': 'LB_D', '2': 'PG'}),
+    'R42': (R0603, '100k', {'1': 'PG', '2': 'LOOP_OUT'}),
+    'D7': (('Diode_SMD', 'D_SOD-323'), 'MM3Z12VT1G', {'1': 'LOOP_OUT', '2': 'PG'}),   # Zener 12 V: K na LOOP_OUT (izvor Q9)
+    'Q9': (SOT23, 'SI2309CDS', {'1': 'PG', '2': 'LOOP_OUT', '3': 'LOOP_IN'}),         # P-MOSFET -60 V: 1 G, 2 S, 3 D
+    'D8': (DSMA, 'SMAJ36A', {'1': 'LOOP_IN', '2': 'GND'}),
     # ---- merenje struje
     'R19': (R2512, '1R 1W', {'1': 'ISENSE', '2': 'GND'}),
     'R20': (R0603, '1k', {'1': 'ISENSE', '2': 'NA'}),
@@ -139,9 +151,10 @@ P = {
     #  7 PD1 OCP (ulaz) | 8 PD2 IAMP = AC0 AINP0 (prag DACREF) i ADC AIN2 | 10 PD4 VLOOP AIN4 | 11 PD5 VRET AIN5
     #  14, 20 VDD | 15, 21 GND | 18 PF6 RESET | 19 PF7 UPDI | 22/23 PA0/PA1 XTALHF1/2
     #  24 PA2 NIVO (TCA0 WO2 / TCB0 WO) | 25 PA3 EN_N | 26/27 PA4/PA5 TX/RX (USART0 ALT1) | 28 PA6 OC_RST
-    #  slobodni (NC): 4 PC2, 5 PC3, 9 PD3, 12 PD6 (DAC OUT), 13 PD7 (VREFA), 16 PF0, 17 PF1
+    #  9 PD3 LOOP_B_EN (napajanje i sa LOOP_IN kraja pri prekidu petlje)
+    #  slobodni (NC): 4 PC2, 5 PC3, 12 PD6 (DAC OUT), 13 PD7 (VREFA), 16 PF0, 17 PF1
     'U7': (('Package_SO', 'SSOP-28_5.3x10.2mm_P0.65mm'), 'AVR64DD28-I/SS',
-           {'1': 'LED', '2': 'DBG_TX', '3': 'DBG_RX', '6': '+3V3', '7': 'OCP', '8': 'IAMP', '10': 'VLOOP',
+           {'1': 'LED', '2': 'DBG_TX', '3': 'DBG_RX', '6': '+3V3', '7': 'OCP', '8': 'IAMP', '9': 'LOOP_B_EN', '10': 'VLOOP',
             '11': 'VRET', '14': '+3V3', '15': 'GND', '18': 'RESET', '19': 'UPDI', '20': '+3V3', '21': 'GND',
             '22': 'XIN', '23': 'XO', '24': 'NIVO', '25': 'EN_N', '26': 'TX', '27': 'RX', '28': 'OC_RST'}),
     'C25': (C0603, '100n', {'1': '+3V3', '2': 'GND'}),       # VDD pin 14 (DS sl. 4-1, C1)
@@ -188,6 +201,8 @@ POZ = {
     'R14': (156.3, 117.4, 90),
     # petlja
     'F2': (156.3, 125, 270), 'D3': (152, 136, 0), 'R15': (149.2, 127.6, 90), 'R16': (147.15, 125.7, 270), 'C17': (149.95, 124.8, 0),  'R17': (142.25, 136, 0), 'R18': (146.4, 134.5, 180), 'C18': (146.4, 128.5, 0),
+    'D8': (157.9, 133.9, 90), 'Q9': (149.7, 140.0, 0), 'D7': (153.3, 139.8, 0), 'R42': (156.6, 139.6, 0),
+    'Q8': (156.1, 143.2, 0), 'R41': (149.4, 143.5, 0), 'R40': (152.6, 143.5, 0), 'R43': (158.9, 142.3, 90),
     # merenje i zaštita
     'R19': (141, 132.95, 0), 'R20': (137, 129.6, 0), 'C19': (141.05, 119.45, 90), 'U4': (142, 124.35, 180), 'C20': (139.6, 129.2, 270),
     'R21': (144.45, 117.4, 90), 'R22': (143.9, 120.2, 180), 
@@ -224,7 +239,7 @@ KLASE = [
     ('vin', ['VIN'], 600, 200),                 # VIN ide i do SOT-23-6 pinova buck-a (korak 0,95 mm)
     ('buck', ['SW3'], 500, 250),
     ('petlja', ['+34V', 'NE', 'LOOP_DRV', 'LOOP_OUT', 'ISENSE', 'LOOP_IN', 'PE'], 600, 300),
-    ('hv', ['NB', 'U3OUT'], 300, 300),
+    ('hv', ['NB', 'U3OUT', 'PG', 'LB_D'], 300, 300),
     ('logika3v3', ['+3V3'], 250, 150),
 ]
 
@@ -235,6 +250,7 @@ BLOKOVI = [
     ('4 VSET', ['R5', 'R6', 'C14', 'R7', 'Q2', 'R8', 'Q3', 'R9']),
     ('5 IZLAZ 24/31V', ['U3', 'C15', 'R10', 'R11', 'C16', 'R12', 'Q1', 'R13', 'Q4', 'Q5', 'R14']),
     ('6 PETLJA', ['F2', 'R15', 'R16', 'C17', 'R17', 'R18', 'C18']),
+    ('6B NAPAJANJE SA LOOP_IN', ['Q8', 'Q9', 'R40', 'R41', 'R42', 'R43', 'D7', 'D8']),
     ('7 MERENJE I ZASTITA', ['R19', 'R20', 'C19', 'U4', 'C20', 'R21', 'R22',
                              'U6', 'C23', 'R24', 'R25', 'R26', 'C24', 'D4', 'R27', 'Q6', 'Q7', 'R28']),
     ('8 MCU AVR64DD28', ['U7', 'C25', 'C28', 'C29', 'C32', 'Y1', 'C26', 'C27', 'R29', 'C30', 'R35', 'D5']),
@@ -358,7 +374,10 @@ def napravi():
         fp.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
         fp.SetOrientationDegrees(rot)
         if ref in DOLE:
-            fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
+            if hasattr(pcbnew, 'FLIP_DIRECTION_TOP_BOTTOM'):          # KiCad 9/10
+                fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
+            else:                                                      # KiCad 7 (provera rasporeda u oblaku)
+                fp.Flip(fp.GetPosition(), False)
         for pad in fp.Pads():
             m = pins.get(pad.GetNumber())
             if m:

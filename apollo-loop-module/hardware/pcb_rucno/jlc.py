@@ -41,6 +41,10 @@ LCSC = {
     ('SS34', 'D_SMA'): ('C8678', 'MDD SS34', 'M', 'B'),
     ('SS210', 'D_SMA'): ('C14996', 'MDD SS210', 'S', 'B; 100 V 2 A'),
     ('SMBJ36A', 'D_SMB'): ('C353364', 'SMBJ36A', 'M', 'E'),
+    # napajanje sa LOOP_IN kraja (Q8, Q9, D7, D8) – LCSC brojevi NISU potvrđeni, proveriti u JLC katalogu
+    ('SI2309CDS', SOT23): ('C10493', 'Vishay SI2309CDS-T1-GE3', 'S', 'E; P-MOSFET -60 V 1,6 A, Vgs max 20 V (D7 drzi 12 V); 1 G, 2 S, 3 D - proveri datasheet'),
+    ('MM3Z12VT1G', 'D_SOD-323'): ('', 'onsemi MM3Z12VT1G', '?', 'E; Zener 12 V SOD-323'),
+    ('SMAJ36A', 'D_SMA'): ('', 'SMAJ36A', '?', 'E; TVS 36 V na LOOP_IN'),
     ('LED', 'LED_0603_1608Metric'): ('C2286', 'KENTO KT-0603R', 'S', 'B; crvena'),
     # --- induktivnosti
     ('33uH SRN6045TA-330M', 'L_Bourns_SRN6045TA'):

@@ -98,3 +98,24 @@ Sledeći koraci:
   RP2040 (JLC opcija „tented vias“).
 - TPS55340PWPR = TI PWP0014K (crtež 4229706/B, datasheet SLVSBD4E): bakar 3,4×5 se slaže; maska i pasta footprint-a
   bile su veće od pada (3,155×3,255 / 2,9×2,89) – `finish_pcb.py` ih svodi na TI 2,6×2,59 (pasta 4 × 1,2×1,195).
+
+
+## 5. Dodato 02.12.2026 (cloud sesija): napajanje petlje i sa LOOP_IN kraja (klasa A)
+
+Zahtev korisnika: petlja ide LOOP_OUT -> uređaji -> LOOP_IN; normalno se napaja samo sa LOOP_OUT, a pri **prekidu**
+petlje modul napaja i sa LOOP_OUT i sa LOOP_IN kraja.
+
+Urađeno u izvoru (netlista + šema), **pločica NIJE ažurirana** (KiCad 10 fajl, ručno/GPU rutiranje je lokalno):
+- `pcb/make_pcb.py` (P, POZ, KLASE, BLOKOVI): Q9 SI2309CDS P-MOSFET (S = LOOP_OUT posle F2, D = LOOP_IN), Q8 2N7002
+  pomerač nivoa, R40 1k (PD3 -> gejt Q8), R43 100k, R41 10k (Q8 -> PG), R42 100k (PG -> LOOP_OUT), D7 MM3Z12 (Vgs -12 V),
+  D8 SMAJ36A TVS na LOOP_IN. U7 pin 9 PD3 = `LOOP_B_EN`. Pozicije: donji desni ugao (147–160 × 129–145), proverene
+  `make_pcb.py --samo-proveri` (0 preklapanja; u make_pcb dodat KiCad 7 fallback za Flip).
+- `schematic/kicad/raspored.py` + `apollo_sema.py`: novi blok „6B“ (164,60)-(226,86), PD3 više nije NC.
+- `pcb_rucno/jlc.py`: SI2309CDS (C10493, samo pretraga), MM3Z12VT1G i SMAJ36A bez LCSC broja.
+
+Sledeće lokalno (KiCad 10):
+1. `python apollo_sema.py` – regeneriše šemu, poredi netlistu sa P, ERC; izvesti PDF.
+2. Pločica: dodati 8 delova i nove mreže (LOOP_B_EN, LB_G, LB_D, PG; LOOP_IN sada nosi struju -> klasa `petlja` 0,6 mm)
+   u izrutiranu `apollo_module.kicad_pcb` (ne regenerisati make_pcb-om, briše vodove), dorutirati, DRC, Gerber/BOM/CPL.
+3. Firmver: normalno LOOP_B_EN = 0; prekid = VRET < 50 % VLOOP -> LOOP_B_EN = 1; povremeno (npr. 10 s) isključiti B
+   na ~100 ms i proveriti da li je petlja ponovo zatvorena. Dok su oba kraja uključena, VRET ne otkriva prekid.
