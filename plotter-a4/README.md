@@ -97,7 +97,8 @@ Iz ovog okruženja **nisam mogao da proverim zalihe i cene u domaćim radnjama**
   verovatno AliExpress ili prodavac iz regiona. Rezerva: elektromagnet centralne brave ili servo SG90 (vidi §8).
 - Al profil 20×20: ako ga nema na komad, može se zameniti kvadratnom Al cevi 20×20×2 iz gvožđare (tada se šine
   šrafe kroz bušene rupe sa M3 maticama umesto T-matica).
-- Okvirna cena svega: reda veličine **80–130 €** (procena, nije provereno po radnjama).
+- Konkretni prodavci, linkovi i cene iz pretrage: [`NABAVKA.md`](NABAVKA.md). Okvirno **280–330 €** po domaćim cenama
+  (šine MGN12 su oko polovine); iz Kine oko 100–150 €.
 
 ## 4. Elektrika (list 3)
 
