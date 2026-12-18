@@ -233,7 +233,7 @@ def list5():
 
     # ---------------- stezaljka kaiša
     K = View(ax, 30, 18, 2.0)
-    naslov(ax, 16, 58, "STEZALJKA KAIŠA (odozgo, 2 : 1) – ista ideja na mostu (Y) i na kolicima (X)")
+    naslov(ax, 16, 58, "STEZALJKA KAIŠA (sa strane, 2 : 1) – ista ideja na mostu (Y) i na kolicima (X)")
     K.rect(20, 0, 44, 14, fc="#e08a3c", z=2)
     for x0, sgn in ((20, 1), (64, -1)):
         K.line([(x0 - sgn * 22, 6.3), (x0 + sgn * 16, 6.3), (x0 + sgn * 17.5, 7), (x0 + sgn * 16, 7.7), (x0 + sgn * 3, 7.7)],

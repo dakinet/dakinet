@@ -15,6 +15,8 @@ generiše iz istih brojeva), ne na stvarnim delovima.
 
 Montaža korak po korak i tabela vijaka: [`MONTAZA.md`](MONTAZA.md).
 
+3D model sa presecima (STEP, STL štampanih delova, pregledač): [`model3d/`](model3d/README.md).
+
 Isti crteži postoje i kao `.svg`. Izvor istine za mere je `crtezi/crtaj.py` + `crtezi/crtaj_detalji.py` (`python3 crtaj.py`, treba `matplotlib`).
 
 ## 1. Kako radi
@@ -70,7 +72,7 @@ Isti crteži postoje i kao `.svg`. Izvor istine za mere je `crtezi/crtaj.py` + `
 | 16 | Štampani delovi (PETG/PLA) | vidi dole | ili Al lim 3–5 mm ručno |
 | 17 | Lim 0,5–1 mm ~320×230 + 4 magneta, ili lepljiva traka | 1 | držanje papira |
 
-**Štampani delovi** (modeli još nisu nacrtani – sledeći korak): 2× krajnja ploča mosta sa stezaljkom Y kaiša,
+**Štampani delovi** (prvi STL u `model3d/stl/`, nisu probno odštampani): 2× krajnja ploča mosta sa stezaljkom Y kaiša,
 2× nosač Y motora, 2× nosač Y zatezača, nosač X motora, nosač X zatezača, ploča kolica sa rukom za X kaiš,
 gornji i donji držač šipki, klizač sa stezaljkom olovke, 2× nosač krajnjeg prekidača.
 
@@ -204,5 +206,5 @@ G4 P0.15
 
 ## 9. Sledeći koraci
 
-- 3D modeli štampanih delova (OpenSCAD/CadQuery → STL), po merama iz `crtaj.py`.
+- Štampani delovi postoje kao prvi STL (`model3d/stl/`), bez probne štampe; uskladiti sa izmerenim delovima.
 - Posle nabavke elektromagneta: izmeriti silu i struju, pa zaključati hod i težinu klizača.

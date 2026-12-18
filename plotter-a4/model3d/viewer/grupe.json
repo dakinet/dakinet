@@ -1,0 +1,72 @@
+[
+ {
+  "id": "ploca",
+  "naziv": "Osnovna ploča",
+  "boja": "#d9c9a8"
+ },
+ {
+  "id": "ram",
+  "naziv": "Ram i most (Al profili)",
+  "boja": "#c9ced6"
+ },
+ {
+  "id": "sine",
+  "naziv": "Šine MGN12",
+  "boja": "#7f9fc4"
+ },
+ {
+  "id": "klizaci",
+  "naziv": "Klizači MGN12H",
+  "boja": "#3f6fa8"
+ },
+ {
+  "id": "motori",
+  "naziv": "Motori NEMA17",
+  "boja": "#3d3d3d"
+ },
+ {
+  "id": "remenice",
+  "naziv": "Remenice i zatezači",
+  "boja": "#b5b5b5"
+ },
+ {
+  "id": "kaisevi",
+  "naziv": "Kaiševi GT2",
+  "boja": "#151515"
+ },
+ {
+  "id": "stampa",
+  "naziv": "Štampani delovi",
+  "boja": "#f2a65a"
+ },
+ {
+  "id": "olovka",
+  "naziv": "Olovka",
+  "boja": "#c62828"
+ },
+ {
+  "id": "magnet",
+  "naziv": "Elektromagnet",
+  "boja": "#8e6bbf"
+ },
+ {
+  "id": "vijci",
+  "naziv": "Vijci i T-matice",
+  "boja": "#30383d"
+ },
+ {
+  "id": "papir",
+  "naziv": "Papir A4",
+  "boja": "#ffffff"
+ },
+ {
+  "id": "prekidaci",
+  "naziv": "Krajnji prekidači",
+  "boja": "#2e7d32"
+ },
+ {
+  "id": "osovine",
+  "naziv": "Vođice Ø6 i ležaji",
+  "boja": "#9aa0a6"
+ }
+]
