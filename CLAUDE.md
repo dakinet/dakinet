@@ -12,6 +12,7 @@ Commit poruke na engleskom, kratko zašto. Posle svake celine: commit + push, i 
 | `loopnet/PROTOCOL.md` | Sopstveni protokol LoopNet v0.2 (zamena za M-Bus, ~120 uređaja, 1 ulaz po uređaju) | gotovo |
 | `loopnet/child/` | Uređaj „LoopNet 1IN“ v0.1: ATtiny1616, 30×20 mm | pločica, šema, BOM gotovi; firmver: samo dekoder + host test |
 | `apollo-loop-module/` | **U RADU**: kompaktni Apollo loop driver MODUL (60×45 mm, 24 V ulaz, boost 34 V, do 250 mA, UART 3,3 V) | netlista gotova, raspored u toku – vidi `HANDOFF.md` |
+| `plotter-a4/` | XY ploter A4 (NEMA17, MGN12, GT2, GRBL; olovku diže elektromagnet) | koncept: plan, BOM i crteži (`crtezi/crtaj.py`); ništa nije sagrađeno |
 
 Detaljno stanje, odluke i sledeći koraci: **`HANDOFF.md`**.
 
