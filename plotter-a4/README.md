@@ -9,8 +9,13 @@ generiše iz istih brojeva), ne na stvarnim delovima.
 | [`crtezi/list1_sklop.png`](crtezi/list1_sklop.png) | Sklop: tlocrt, pogled spreda, bočni pogled, pozicije |
 | [`crtezi/list2_nosac_olovke.png`](crtezi/list2_nosac_olovke.png) | Nosač olovke sa elektromagnetom: spušteno / podignuto / spreda |
 | [`crtezi/list3_elektrika.png`](crtezi/list3_elektrika.png) | Električna blok šema |
+| [`crtezi/list4_ram_i_sine.png`](crtezi/list4_ram_i_sine.png) | Ram, plan bušenja ploče, pričvršćivanje šina (presek A–A), ugao rama |
+| [`crtezi/list5_pogon_y.png`](crtezi/list5_pogon_y.png) | Pogon Y: nosač motora, remenica, viljuška zatezača, stezaljka kaiša |
+| [`crtezi/list6_pogon_x.png`](crtezi/list6_pogon_x.png) | Pogon X: motor na mostu, zatezač, šina X, kolica |
 
-Isti crteži postoje i kao `.svg`. Izvor istine za mere je `crtezi/crtaj.py` (`python3 crtaj.py`, treba `matplotlib`).
+Montaža korak po korak i tabela vijaka: [`MONTAZA.md`](MONTAZA.md).
+
+Isti crteži postoje i kao `.svg`. Izvor istine za mere je `crtezi/crtaj.py` + `crtezi/crtaj_detalji.py` (`python3 crtaj.py`, treba `matplotlib`).
 
 ## 1. Kako radi
 
@@ -34,11 +39,11 @@ Isti crteži postoje i kao `.svg`. Izvor istine za mere je `crtezi/crtaj.py` (`p
 |---|---|
 | Osnovna ploča | 600 × 400 × 18 mm |
 | Ram od profila 20×20 | 460 × 400 mm spolja, otvor 420 × 360 |
-| Gabarit preko motora | ≈ 592 × 400 × 140 mm (visina sa olovkom) |
+| Gabarit preko motora | ≈ 596 × 400 × 140 mm (visina sa olovkom) |
 | Šine Y / X | MGN12 300 mm (2 kom) / MGN12 400 mm (1 kom) |
 | Mehanički hod Y / X | 254 / 354 mm |
 | Radno polje (soft limit) | **310 × 230 mm** – A4 + ~6–10 mm sa svake strane |
-| Osa olovke ispred ose mosta | 57 mm |
+| Osa olovke ispred ose mosta | 58 mm |
 | Podizanje olovke | 4 mm |
 
 ## 3. Spisak delova (BOM)
@@ -61,7 +66,7 @@ Isti crteži postoje i kao `.svg`. Izvor istine za mere je `crtezi/crtaj.py` (`p
 | 12 | Kaiš GT2 otvoreni, 6 mm | 3 m | Y: 2 × ~0,8 m, X: ~1 m |
 | 13 | Šipka brušena Ø6, L = 72 | 2 | vođice klizača olovke |
 | 14 | Linearni ležaj LM6UU | 2 | |
-| 15 | Vijci M3 (8, 12, 20 mm), M4×25 krilni, M5×10/×30, matice, podloške | komplet | M3×8/10 za motore |
+| 15 | Vijci, matice, T-matice, šrafovi za drvo | komplet | tačan spisak: `MONTAZA.md` §1 |
 | 16 | Štampani delovi (PETG/PLA) | vidi dole | ili Al lim 3–5 mm ručno |
 | 17 | Lim 0,5–1 mm ~320×230 + 4 magneta, ili lepljiva traka | 1 | držanje papira |
 

@@ -20,11 +20,11 @@ SINA_X = (30, 430)               # MGN12 400 mm na prednjoj strani mosta
 BLOK_L, BLOK_S, BLOK_H = 45.4, 27, 13   # MGN12H
 GY = 215                         # prikazani položaj mosta (osa profila mosta)
 CX = 230                         # prikazani položaj kolica olovke
-PEN_OFF = 57                     # osa olovke je 57 mm ispred ose mosta
+PEN_OFF = 58                     # osa olovke je 58 mm ispred ose mosta
 RAD = (75, 30, 310, 230)         # radno polje (soft limit): x0, y0, X, Y
 A4 = (81.5, 40, 297, 210)        # papir A4 položeno
-YM_Y, YI_Y, Y_OSA_Z = 379, 15, 21  # Y motor / zatezač / visina ose remenica
-YB_X = -11                       # ravan Y kaiša (levo); desno RAM_X+11
+YM_Y, YI_Y, Y_OSA_Z = 379, 15, 23  # Y motor / zatezač / visina ose remenica
+YB_X = -10                       # ravan Y kaiša (levo); desno RAM_X+11
 
 C = dict(prof="#d9dde2", sina="#7f9fc4", blok="#3f6fa8", motor="#4a4a4a", print="#f2a65a",
          kais="#111111", papir="#ffffff", ploca="#e9dcc3", pen="#c62828", sol="#8e6bbf",
@@ -119,7 +119,7 @@ def snimi(fig, ime):
 
 # ================================================================ LIST 1: sklop
 def list1():
-    fig, ax = list_(520, 340, "LIST 1 – Sklop: tlocrt, pogled spreda, bočni pogled (1 : 2,5)", "1 / 3")
+    fig, ax = list_(520, 340, "LIST 1 – Sklop: tlocrt, pogled spreda, bočni pogled (1 : 2,5)", "1 / 6")
     s = 0.4
 
     # ------------------------------------------------------------ TLOCRT (X-Y)
@@ -142,17 +142,19 @@ def list1():
         T.rect(xc - 6, SINA_Y[0], 12, SINA_Y[1] - SINA_Y[0], fc=C["sina"], z=3)
     # Y pogon: motori, remenice, kaiševi
     for sgn, x0 in ((-1, 0), (1, RAM_X)):
-        xb = x0 + sgn * 11
+        xb = x0 + sgn * 10
         T.line([(xb, YI_Y), (xb, YM_Y)], c=C["kais"], lw=1.6, z=4)
-        m0 = x0 + sgn * 26
+        m0 = x0 + sgn * 28
         T.rect(min(m0, m0 + sgn * 40), YM_Y - 21, 40, 42, fc=C["motor"], z=5)
-        T.rect(min(x0 + sgn * 23, x0 + sgn * 26), YM_Y - 25, 3, 50, fc=C["print"], z=5)
+        T.rect(min(x0 + sgn * 23, x0 + sgn * 28), YM_Y - 25, 5, 50, fc=C["print"], z=5)
         T.rect(min(x0 + sgn * 6, x0 + sgn * 22), YM_Y - 6.4, 16, 12.8, fc=C["rem"], z=6)
         T.rect(min(x0 + sgn * 6, x0 + sgn * 16), YI_Y - 6.4, 10, 12.8, fc=C["rem"], z=6)
         T.rect(min(x0, x0 + sgn * 20), YI_Y - 12, 20, 24, fc=C["print"], z=5, alpha=0.85)
     # most: krajnje ploče, profil, X šina
     for x0 in (-22, RAM_X - 38):
         T.rect(x0, GY - 30, 60, 60, fc=C["print"], z=5)
+    T.rect(38, GY - 10, 22, 40, fc=C["print"], z=5)
+    T.rect(RAM_X - 60, GY - 10, 22, 40, fc=C["print"], z=5)
     T.rect(0, GY - 10, RAM_X, 20, fc=C["prof"], z=6, lw=0.8)
     T.rect(SINA_X[0], GY - 18, SINA_X[1] - SINA_X[0], 8, fc=C["sina"], z=6)
     # X kaiš iznad mosta
@@ -166,9 +168,9 @@ def list1():
     T.text(RAM_X + 46, YM_Y, "M-Y2", fs=5, c="w", z=11)
     # kolica i nosač olovke
     T.rect(CX - BLOK_L / 2, GY - 23, BLOK_L, 13, fc=C["blok"], z=7)
-    T.rect(CX - 30, GY - 27, 60, 4, fc=C["print"], z=7)
-    T.rect(CX - 25, GY - 27 - 38, 50, 38, fc=C["print"], z=7, alpha=0.9)
-    T.rect(CX - 8, GY - 27 - 18, 16, 14, fc=C["sol"], z=8)
+    T.rect(CX - 30, GY - 28, 60, 5, fc=C["print"], z=7)
+    T.rect(CX - 25, GY - 28 - 38, 50, 38, fc=C["print"], z=7, alpha=0.9)
+    T.rect(CX - 8, GY - 28 - 18, 16, 14, fc=C["sol"], z=8)
     T.circ(CX, GY - PEN_OFF, 5, fc=C["pen"], z=9)
     # krajnji prekidači
     T.rect(34, GY - 26, 12, 8, fc=C["el"], z=9)
@@ -191,7 +193,7 @@ def list1():
     T.dim_v(SINA_Y[0], SINA_Y[1], RAM_X, 40, "šina Y 300")
     T.dim_h(SINA_X[0], SINA_X[1], GY + 30, 17, "šina X 400")
     T.dim_h(10, RAM_X - 10, RAM_Y, 5, "440 (razmak Y šina)")
-    T.dim_v(GY - PEN_OFF, GY, CX - 40, -5, "57")
+    T.dim_v(GY - PEN_OFF, GY, CX - 40, -5, "58")
     # baloni
     T.balon(-55, 60, 1, -12, -8)
     T.balon(10, 120, 2, -30, 0)
@@ -218,23 +220,25 @@ def list1():
         F.rect(x0, 0, 20, 20, fc=C["prof"], lw=0.9, z=4)
         F.rect(x0 + 4, 20, 12, 8, fc=C["sina"], z=4)
         F.rect(x0 - 3.5, 23, 27, 10, fc=C["blok"], z=5)
-    for x0 in (-22, RAM_X - 38):
-        F.rect(x0, 33, 60, 5, fc=C["print"], z=5)
+    for x0 in (-22, RAM_X - 60):
+        F.rect(x0, 33, 82, 5, fc=C["print"], z=5)
     F.rect(0, 38, RAM_X, 20, fc=C["prof"], lw=0.8, z=4)
     F.rect(SINA_X[0], 42, 400, 12, fc=C["sina"], z=5)
     for sgn, x0 in ((-1, 0), (1, RAM_X)):
-        m0 = x0 + sgn * 26
-        F.rect(min(m0, m0 + sgn * 40), 0, 40, 42, fc=C["motor"], z=5)
-        F.rect(min(x0 + sgn * 23, x0 + sgn * 26), 0, 3, 46, fc=C["print"], z=5)
+        m0 = x0 + sgn * 28
+        F.rect(min(m0, m0 + sgn * 40), 2, 40, 42, fc=C["motor"], z=5)
+        F.rect(min(x0 + sgn * 23, x0 + sgn * 28), 0, 5, 46, fc=C["print"], z=5)
         F.rect(min(x0 + sgn * 6, x0 + sgn * 22), Y_OSA_Z - 6.4, 16, 12.8, fc=C["rem"], z=6)
         F.rect(min(x0 + sgn * 8, x0 + sgn * 14), 27, 6, 6, fc=C["print"], z=7)   # stezaljka kaiša
     # X pogon
-    F.line([(10, 66), (RAM_X - 10, 66)], c=C["kais"], lw=1.6, z=6)
-    F.rect(2, 60, 16, 14, fc=C["rem"], z=7)
-    F.rect(RAM_X - 18, 60, 16, 14, fc=C["rem"], z=7)
-    F.rect(RAM_X - 34, 76, 48, 3, fc=C["print"], z=7)
-    F.rect(RAM_X - 31, 79, 42, 40, fc=C["motor"], z=7)
-    F.text(RAM_X - 10, 99, "M-X", fs=5, c="w")
+    F.line([(10, 68), (RAM_X - 10, 68)], c=C["kais"], lw=1.6, z=6)
+    F.rect(1, 63.5, 18, 9, fc=C["rem"], z=7)
+    F.rect(RAM_X - 18, 63.5, 16, 16, fc=C["rem"], z=7)
+    F.rect(RAM_X - 34, 81, 48, 5, fc=C["print"], z=7)
+    F.rect(RAM_X - 34, 38, 5, 43, fc=C["print"], z=3)
+    F.rect(RAM_X + 9, 38, 5, 43, fc=C["print"], z=3)
+    F.rect(RAM_X - 31, 86, 42, 40, fc=C["motor"], z=7)
+    F.text(RAM_X - 10, 104, "M-X", fs=5, c="w")
     F.text(-46, 21, "M-Y1", fs=5, c="w")
     F.text(RAM_X + 46, 21, "M-Y2", fs=5, c="w")
     # kolica olovke
@@ -247,7 +251,7 @@ def list1():
     F.text(A4[0] + 40, -9, "papir", fs=5, c="#1565c0")
     F.dim_v(0, 58, RAM_X + 70, 8, "58")
     F.dim_v(0, 140, -70, -6, "≈140")
-    F.dim_h(-66, RAM_X + 66, 140, 8, "592 (preko motora)")
+    F.dim_h(-68, RAM_X + 68, 140, 8, "596 (preko motora)")
     F.balon(CX + 20, 110, 12, 22, 14)
     F.balon(200, -9, 1, -10, -9)
     F.balon(120, 48, 6, -6, 26)
@@ -262,7 +266,7 @@ def list1():
     B.rect(GY - BLOK_L / 2, 23, BLOK_L, 10, fc=C["blok"], z=4)
     B.rect(GY - 30, 33, 60, 5, fc=C["print"], z=4)
     # Y pogon
-    B.rect(YM_Y - 21, 0, 42, 42, fc=C["motor"], z=3, alpha=0.55)
+    B.rect(YM_Y - 21, 2, 42, 42, fc=C["motor"], z=3, alpha=0.55)
     B.circ(YM_Y, Y_OSA_Z, 6.4, fc=C["rem"], z=6)
     B.circ(YI_Y, Y_OSA_Z, 6.4, fc=C["rem"], z=6)
     for dz in (-6.4, 6.4):
@@ -275,23 +279,23 @@ def list1():
     B.line([(GY - 10, 58), (GY + 10, 38)], lw=0.3, z=6)
     B.rect(GY - 18, 42, 8, 12, fc=C["sina"], z=5)
     B.rect(GY - 23, 34.5, 10, 27, fc=C["blok"], z=6)
-    B.rect(GY - 27, 20, 4, 108, fc=C["print"], z=6)
-    B.rect(GY - 27, 60, 28, 12, fc=C["print"], z=5)      # ruka sa stezaljkom X kaiša
-    B.rect(GY - 9.4, 63, 6, 6, fc=C["kais"], z=7)
-    B.rect(GY + 3.4, 63, 6, 6, fc=C["kais"], z=7)
-    B.rect(GY - 21, 79, 42, 40, fc=C["motor"], z=4, alpha=0.55)
-    B.text(GY, 99, "M-X", fs=5, c="w", z=8)
+    B.rect(GY - 28, 20, 5, 108, fc=C["print"], z=6)
+    B.rect(GY - 28, 61, 26, 13, fc=C["print"], z=5)      # ruka sa stezaljkom X kaiša
+    B.rect(GY - 7.1, 64.5, 1.4, 6, fc=C["kais"], z=7)
+    B.rect(GY + 5.7, 64.5, 1.4, 6, fc=C["kais"], z=7)
+    B.rect(GY - 21, 86, 42, 40, fc=C["motor"], z=4, alpha=0.55)
+    B.text(GY, 104, "M-X", fs=5, c="w", z=8)
     # nosač olovke
-    B.rect(GY - 49, 22, 22, 10, fc=C["print"], z=6)
-    B.rect(GY - 49, 84, 22, 10, fc=C["print"], z=6)
-    B.rect(GY - 42, 22, 6, 72, fc=C["rem"], z=5)
-    B.rect(GY - 65, 38, 38, 30, fc="#e08a3c", z=7)
-    B.rect(GY - 45, 96, 14, 30, fc=C["sol"], z=7)
+    B.rect(GY - 50, 22, 22, 10, fc=C["print"], z=6)
+    B.rect(GY - 50, 84, 22, 10, fc=C["print"], z=6)
+    B.rect(GY - 43, 22, 6, 72, fc=C["rem"], z=5)
+    B.rect(GY - 66, 38, 38, 30, fc="#e08a3c", z=7)
+    B.rect(GY - 46, 96, 14, 30, fc=C["sol"], z=7)
     B.rect(GY - PEN_OFF - 5, 8, 10, 132, fc=C["pen"], z=8)
     B.poly([(GY - PEN_OFF - 5, 8), (GY - PEN_OFF + 5, 8), (GY - PEN_OFF, 0)], fc=C["pen"], z=8)
     B.line([(A4[1], 0.6), (A4[1] + 210, 0.6)], c="#1565c0", lw=1.4, z=6)
     B.dim_h(0, RAM_Y, -18, -7, "400")
-    B.dim_h(GY - PEN_OFF, GY, 140, 5, "57")
+    B.dim_h(GY - PEN_OFF, GY, 140, 5, "58")
     B.dim_h(SINA_Y[0], SINA_Y[1], -18, -15, "šina Y 300 (hod mosta 254, koristi se 230)")
     B.dim_v(0, 20, RAM_Y, 8, "20")
     B.balon(100, 10, 2, -8, -22)
@@ -314,7 +318,7 @@ def list1():
         ("8", "Remenica GT2 20 zuba, otvor 5 mm, 3 kom"),
         ("9", "Zatezni točkić GT2 20 zuba sa ležajem, 3 kom"),
         ("10", "Zupčasti kaiš GT2, širina 6 mm, ukupno 3 m"),
-        ("11", "Krajnja ploča mosta 60×60×5 (štampana ili Al), 2 kom"),
+        ("11", "Krajnja ploča mosta 82×60×5, L-oblik (štampana ili Al), 2 kom"),
         ("12", "Nosač olovke sa elektromagnetom – vidi LIST 2"),
         ("13", "Krajnji prekidač (mikroprekidač), 2 kom: KP-X, KP-Y"),
     ]
@@ -339,14 +343,14 @@ def nosac_bocno(V, z0, ukljucen):
     V.rect(-45, -12, 97, 12, fc=C["ploca"], z=1)
     V.line([(-45, 0.4), (52, 0.4)], c="#1565c0", lw=1.6, z=4)
     # most, šina, klizač, ploča
-    V.rect(-37, 38, 20, 20, fc=C["prof"], lw=0.9)
-    V.line([(-37, 38), (-17, 58)], lw=0.3)
-    V.line([(-37, 58), (-17, 38)], lw=0.3)
-    V.rect(-17, 42, 8, 12, fc=C["sina"])
-    V.rect(-14, 34.5, 10, 27, fc=C["blok"], z=4)
-    V.rect(-4, 20, 4, 108, fc=C["print"], z=4)
-    V.rect(-30, 60, 26, 12, fc=C["print"], z=3)
-    V.rect(-23.6, 63, 6, 6, fc=C["kais"], z=5)
+    V.rect(-38, 38, 20, 20, fc=C["prof"], lw=0.9)
+    V.line([(-38, 38), (-18, 58)], lw=0.3)
+    V.line([(-38, 58), (-18, 38)], lw=0.3)
+    V.rect(-18, 42, 8, 12, fc=C["sina"])
+    V.rect(-15, 34.5, 10, 27, fc=C["blok"], z=4)
+    V.rect(-5, 20, 5, 108, fc=C["print"], z=4)
+    V.rect(-31, 61, 26, 13, fc=C["print"], z=3)
+    V.rect(-22.1, 64.5, 1.4, 6, fc=C["kais"], z=5)
     # blokovi i šipke
     V.rect(0, 22, 22, 10, fc=C["print"], z=4)
     V.rect(0, 84, 22, 10, fc=C["print"], z=4)
@@ -375,7 +379,7 @@ def nosac_bocno(V, z0, ukljucen):
 
 
 def list2():
-    fig, ax = list_(420, 297, "LIST 2 – Nosač olovke sa elektromagnetom (1,3 : 1)", "2 / 3")
+    fig, ax = list_(420, 297, "LIST 2 – Nosač olovke sa elektromagnetom (1,3 : 1)", "2 / 6")
     s = 1.3
     # A: olovka spuštena
     A = View(ax, 85, 82, s)
@@ -445,7 +449,7 @@ def list2():
         ("7", "Klizač sa V-žlebom za olovku Ø8–12 (štampan); po potrebi teg 20–50 g"),
         ("8", "Vijak M4 sa krilnom glavom + matica – stezanje olovke"),
         ("9", "Hemijska / gel olovka"),
-        ("10", "Ploča kolica 60×108×4 – na klizač MGN12H (4× M3)"),
+        ("10", "Ploča kolica 60×108×5 – na klizač MGN12H (4× M3×8 upuštena)"),
         ("11", "Ruka sa stezaljkom X kaiša (preko mosta)"),
         ("12", "Odstojnik na repu klipa – ograničava izvlačenje (hod) na 6 mm"),
     ]
@@ -460,7 +464,7 @@ def list2():
 
 # ================================================================ LIST 3: elektrika
 def list3():
-    fig, ax = list_(420, 297, "LIST 3 – Električna šema povezivanja (blok šema)", "3 / 3")
+    fig, ax = list_(420, 297, "LIST 3 – Električna šema povezivanja (blok šema)", "3 / 6")
 
     def box(x, y, w, h, t, fc="#eef3f8", fs=6.5):
         ax.add_patch(Rectangle((x, y), w, h, fc=fc, ec="k", lw=0.8, zorder=3))
@@ -545,4 +549,6 @@ if __name__ == "__main__":
     list1()
     list2()
     list3()
+    import crtaj_detalji
+    crtaj_detalji.sve()
     print("OK")
